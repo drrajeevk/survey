@@ -17,8 +17,11 @@ import java.util.Map;
 @RequestMapping("/survey")
 public class EmployeeController {
 
-    @Autowired
-    private EmployeeService employeeService;
+    private final EmployeeService employeeService;
+
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
+    }
 
     @GetMapping("/sortbyfields/{pageNo}/{pageSize}")
     public Page<Employee> getEmployeesSortedByFields(@PathVariable int pageNo, @PathVariable int pageSize,
